@@ -355,6 +355,17 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
 }
 .tabs::-webkit-scrollbar { display: none; }
 
+@supports (view-transition-name: none) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tab-panel[data-active="true"] { view-transition-name: huantu-tab-panel; }
+    ::view-transition-old(huantu-tab-panel),
+    ::view-transition-new(huantu-tab-panel) {
+      animation-duration: 180ms;
+      animation-timing-function: ease-out;
+    }
+  }
+}
+
 .tab {
   background: none; border: none;
   padding: 12px 2px; margin-right: 18px;

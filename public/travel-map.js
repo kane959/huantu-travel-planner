@@ -352,6 +352,17 @@
             });
           }
           marker.addTo(this.markerLayer);
+          const markerEl = marker.getElement();
+          if (markerEl) {
+            markerEl.setAttribute('role', 'button');
+            markerEl.setAttribute('tabindex', '0');
+            markerEl.setAttribute('aria-label', `${stop.label}，第 ${idx + 1} 站，Day ${group.day}`);
+            markerEl.addEventListener('keydown', (event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              marker.openPopup();
+            });
+          }
           this._markers.push(marker);
         });
       }

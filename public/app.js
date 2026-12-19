@@ -1378,6 +1378,8 @@ function renderMap() {
   const mapWrap = el('div', 'tm-map-wrap');
   const mapBox = el('div', 'tm-map');
   mapBox.id = 'tmMap';
+  mapBox.setAttribute('role', 'region');
+  mapBox.setAttribute('aria-label', '旅行路线交互地图');
   append(mapWrap, mapBox);
   append(left, mapWrap);
 
@@ -1391,6 +1393,8 @@ function renderMap() {
   btnScale.type = 'button';
   btnScale.setAttribute('aria-pressed', 'false');
   const summary = el('span', 'tm-map-summary route-note', '正在准备地图…');
+  summary.setAttribute('role', 'status');
+  summary.setAttribute('aria-live', 'polite');
   append(toolbar, btnFit, btnStyle, btnScale, el('span', 'tm-toolbar__spacer'), summary);
   append(left, toolbar);
 
@@ -2070,13 +2074,18 @@ async function renderLibrary({ force = false } = {}) {
 
 /* ---------------- 标签页 ---------------- */
 
-document.querySelector('.tabs').addEventListener('click', (event) => {
-  const tab = event.target.closest('.tab');
-  if (!tab) return;
+function applyTab(tab) {
   const name = tab.dataset.tab;
-  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('is-active', t === tab));
+  document.querySelectorAll('.tab').forEach((t) => {
+    const active = t === tab;
+    t.classList.toggle('is-active', active);
+    t.setAttribute('aria-selected', String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
   document.querySelectorAll('.tab-panel').forEach((panel) => {
-    panel.hidden = panel.dataset.panel !== name;
+    const active = panel.dataset.panel === name;
+    panel.hidden = !active;
+    panel.dataset.active = String(active);
   });
   const kicker = document.getElementById('resultKicker');
   if (kicker) kicker.textContent = tab.textContent;
@@ -2084,6 +2093,43 @@ document.querySelector('.tabs').addEventListener('click', (event) => {
   if (name === 'map') activateMap();
   // 知识库要读接口，切过去时才加载，避免每次生成都多打一次
   if (name === 'library') renderLibrary();
+}
+
+function switchTab(tab) {
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (typeof document.startViewTransition === 'function' && !reduceMotion) {
+    try {
+      document.startViewTransition(() => applyTab(tab));
+    } catch {
+      // 浏览器正在处理另一段过渡时，保留标签切换本身。
+      applyTab(tab);
+    }
+  } else {
+    applyTab(tab);
+  }
+}
+
+const tabsNav = document.querySelector('.tabs');
+tabsNav.addEventListener('click', (event) => {
+  const tab = event.target.closest('.tab');
+  if (!tab) return;
+  switchTab(tab);
+});
+
+tabsNav.addEventListener('keydown', (event) => {
+  const current = event.target.closest('.tab');
+  if (!current) return;
+  const tabs = [...tabsNav.querySelectorAll('.tab')];
+  const index = tabs.indexOf(current);
+  let nextIndex = index;
+  if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+  if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+  if (event.key === 'Home') nextIndex = 0;
+  if (event.key === 'End') nextIndex = tabs.length - 1;
+  if (nextIndex === index) return;
+  event.preventDefault();
+  tabs[nextIndex].focus();
+  switchTab(tabs[nextIndex]);
 });
 
 /* ---------------- 重新规划 ---------------- */
