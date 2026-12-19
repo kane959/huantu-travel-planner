@@ -1131,6 +1131,7 @@ async function renderRoute() {
   const plan = state.plan;
   const wrap = $('tabRoute');
   wrap.replaceChildren();
+  renderRouteStory(plan, wrap);
   append(wrap, el('p', 'route-note', '路线图由后端根据行程数据生成 SVG 图，不是实时地图，也不代表真实地理距离与比例。'));
 
   const frame = el('div', 'route-frame');
@@ -1177,6 +1178,28 @@ async function renderRoute() {
   const block = el('div', 'block');
   append(block, el('h3', null, '图示说明'), dl);
   append(wrap, block);
+}
+
+function renderRouteStory(plan, wrap) {
+  const story = el('section', 'route-story');
+  append(story, el('p', 'section-kicker', '旅程镜头'), el('h3', null, '把每天的节奏先看一遍'));
+  append(story, el('p', 'route-story-note', '这是基于行程数据的轻量预览，不会上传媒体，也不替代真实地图。支持滚动动画的浏览器会逐卡播放，减少动画的系统设置会自动停用。'));
+  const rail = el('div', 'route-story-rail');
+  for (const day of Array.isArray(plan.days) ? plan.days : []) {
+    const card = el('article', 'route-story-card');
+    card.tabIndex = 0;
+    append(card, el('span', 'route-story-day', day.label || `第 ${day.day} 天`));
+    append(card, el('strong', null, day.theme || '路线安排'));
+    const items = Array.isArray(day.items) ? day.items.slice(0, 3) : [];
+    if (items.length) {
+      const list = el('ul');
+      for (const item of items) append(list, el('li', null, item.title || item.name || '待确认安排'));
+      append(card, list);
+    }
+    rail.append(card);
+  }
+  append(story, rail);
+  wrap.append(story);
 }
 
 /* ---------------- 路线地图（智能规划） ---------------- */

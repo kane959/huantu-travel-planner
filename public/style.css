@@ -980,3 +980,19 @@ dialog .field { margin-bottom: 14px; }
 }
 .link-button:hover { color: var(--gold-deep); }
 .link-button.is-danger { color: var(--danger); }
+
+/* Route story motion prototype. It is dependency-free and respects reduced motion. */
+.route-story { margin: 0 0 1.5rem; padding: 1.25rem; border: 1px solid rgba(15,43,38,.12); border-radius: 1.25rem; background: linear-gradient(135deg, rgba(239,230,207,.42), rgba(255,255,255,.72)); }
+.route-story h3 { margin: .2rem 0 .35rem; }
+.route-story-note { max-width: 48rem; color: var(--muted, #68736e); font-size: .9rem; }
+.route-story-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem, 22rem); gap: .85rem; overflow-x: auto; padding: .8rem .1rem .5rem; scroll-snap-type: x mandatory; }
+.route-story-card { min-height: 10rem; padding: 1rem; border-radius: 1rem; background: rgba(255,255,255,.86); box-shadow: 0 10px 30px rgba(15,43,38,.08); scroll-snap-align: start; transform: translateY(0); }
+.route-story-card:focus-visible { outline: 3px solid #b46a3c; outline-offset: 3px; }
+.route-story-day { display: block; color: #b46a3c; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.route-story-card strong { display: block; margin: .45rem 0 .65rem; }
+.route-story-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted, #68736e); font-size: .88rem; }
+@supports (animation-timeline: view()) {
+  .route-story-card { animation: route-story-reveal linear both; animation-timeline: view(inline); animation-range: entry 0% cover 42%; }
+  @keyframes route-story-reveal { from { opacity: .35; transform: translateY(1rem) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .route-story-card { animation: none !important; } }
