@@ -221,30 +221,30 @@
         </div>
       </div>
 
-      <nav class="tabs" aria-label="行程分区">
-        <button class="tab is-active" data-tab="overview" type="button">概览</button>
-        <button class="tab" data-tab="days" type="button">每日行程</button>
-        <button class="tab" data-tab="spots" type="button">景点与活动</button>
-        <button class="tab" data-tab="hotels" type="button">酒店与配套</button>
-        <button class="tab" data-tab="route" type="button">路线图</button>
-        <button class="tab" data-tab="map" type="button">路线地图</button>
-        <button class="tab" data-tab="calendar" type="button">日历同步</button>
-        <button class="tab" data-tab="sources" type="button">信息来源</button>
-        <button class="tab" data-tab="library" type="button">知识库</button>
-        <button class="tab" data-tab="replan" type="button">重新规划</button>
+      <nav class="tabs" role="tablist" aria-label="行程分区">
+        <button class="tab is-active" id="tabButtonOverview" role="tab" aria-selected="true" aria-controls="tabOverview" data-tab="overview" type="button">概览</button>
+        <button class="tab" id="tabButtonDays" role="tab" aria-selected="false" aria-controls="tabDays" data-tab="days" type="button">每日行程</button>
+        <button class="tab" id="tabButtonSpots" role="tab" aria-selected="false" aria-controls="tabSpots" data-tab="spots" type="button">景点与活动</button>
+        <button class="tab" id="tabButtonHotels" role="tab" aria-selected="false" aria-controls="tabHotels" data-tab="hotels" type="button">酒店与配套</button>
+        <button class="tab" id="tabButtonRoute" role="tab" aria-selected="false" aria-controls="tabRoute" data-tab="route" type="button">路线图</button>
+        <button class="tab" id="tabButtonMap" role="tab" aria-selected="false" aria-controls="tabMap" data-tab="map" type="button">路线地图</button>
+        <button class="tab" id="tabButtonCalendar" role="tab" aria-selected="false" aria-controls="tabCalendar" data-tab="calendar" type="button">日历同步</button>
+        <button class="tab" id="tabButtonSources" role="tab" aria-selected="false" aria-controls="tabSources" data-tab="sources" type="button">信息来源</button>
+        <button class="tab" id="tabButtonLibrary" role="tab" aria-selected="false" aria-controls="tabLibrary" data-tab="library" type="button">知识库</button>
+        <button class="tab" id="tabButtonReplan" role="tab" aria-selected="false" aria-controls="tabReplan" data-tab="replan" type="button">重新规划</button>
       </nav>
 
-      <div id="tabOverview" class="tab-panel" data-panel="overview"></div>
-      <div id="tabDays" class="tab-panel" data-panel="days" hidden></div>
-      <div id="tabSpots" class="tab-panel" data-panel="spots" hidden></div>
-      <div id="tabHotels" class="tab-panel" data-panel="hotels" hidden></div>
-      <div id="tabRoute" class="tab-panel" data-panel="route" hidden></div>
-      <div id="tabMap" class="tab-panel" data-panel="map" hidden></div>
-      <div id="tabCalendar" class="tab-panel" data-panel="calendar" hidden></div>
-      <div id="tabSources" class="tab-panel" data-panel="sources" hidden></div>
-      <div id="tabLibrary" class="tab-panel" data-panel="library" hidden></div>
+      <div id="tabOverview" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonOverview" data-panel="overview" data-active="true"></div>
+      <div id="tabDays" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonDays" data-panel="days" hidden></div>
+      <div id="tabSpots" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonSpots" data-panel="spots" hidden></div>
+      <div id="tabHotels" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonHotels" data-panel="hotels" hidden></div>
+      <div id="tabRoute" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonRoute" data-panel="route" hidden></div>
+      <div id="tabMap" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonMap" data-panel="map" hidden></div>
+      <div id="tabCalendar" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonCalendar" data-panel="calendar" hidden></div>
+      <div id="tabSources" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonSources" data-panel="sources" hidden></div>
+      <div id="tabLibrary" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonLibrary" data-panel="library" hidden></div>
 
-      <div id="tabReplan" class="tab-panel" data-panel="replan" hidden>
+      <div id="tabReplan" class="tab-panel" role="tabpanel" tabindex="0" aria-labelledby="tabButtonReplan" data-panel="replan" hidden>
       <section class="replan" aria-labelledby="replanTitle">
         <div class="replan-head">
           <div>
